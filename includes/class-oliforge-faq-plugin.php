@@ -102,10 +102,18 @@ class OliForge_FAQ_Plugin {
 
 	public function render_header() {
 		$screen = get_current_screen();
-		if ( ! $screen || self::POST_TYPE !== $screen->post_type || ! in_array( $screen->base, array( 'edit', 'post' ), true ) ) {
+		if ( ! $screen || self::POST_TYPE !== $screen->post_type ) {
 			return;
 		}
-		$sub = 'edit' === $screen->base ? __( 'List', 'oliforge-faq' ) : __( 'Editor', 'oliforge-faq' );
+		if ( 'edit' === $screen->base ) {
+			$sub = __( 'List', 'oliforge-faq' );
+		} elseif ( 'post' === $screen->base ) {
+			$sub = __( 'Editor', 'oliforge-faq' );
+		} elseif ( self::is_transfer_screen( $screen ) ) {
+			$sub = __( 'Export / Import', 'oliforge-faq' );
+		} else {
+			return;
+		}
 		?>
 		<div class="oliforge-header">
 			<div class="oliforge-header__brand">
@@ -192,20 +200,29 @@ class OliForge_FAQ_Plugin {
 				);
 			}
 		}
-		update_post_meta( $post_id, self::META_KEY, $clean );
+		// update_post_meta() removes slashes, so add them to keep backslashes in the text.
+		update_post_meta( $post_id, self::META_KEY, wp_slash( $clean ) );
 	}
 
 	public function admin_assets( $hook ) {
 		$screen = get_current_screen();
-		if ( ! $screen || self::POST_TYPE !== $screen->post_type || ! in_array( $hook, array( 'post.php', 'post-new.php', 'edit.php' ), true ) ) {
+		if ( ! $screen || self::POST_TYPE !== $screen->post_type ) {
+			return;
+		}
+		$transfer = self::is_transfer_screen( $screen );
+		if ( ! $transfer && ! in_array( $hook, array( 'post.php', 'post-new.php', 'edit.php' ), true ) ) {
 			return;
 		}
 		wp_enqueue_style( 'oliforge-faq-admin', OLIFORGE_FAQ_URL . 'assets/css/admin.css', array(), OLIFORGE_FAQ_VERSION );
 		wp_enqueue_script( 'oliforge-faq-copy', OLIFORGE_FAQ_URL . 'assets/js/copy.js', array(), OLIFORGE_FAQ_VERSION, true );
-		if ( 'edit.php' === $hook ) {
+		if ( $transfer || 'edit.php' === $hook ) {
 			return;
 		}
 		wp_enqueue_script( 'oliforge-faq-admin', OLIFORGE_FAQ_URL . 'assets/js/admin.js', array( 'jquery', 'jquery-ui-sortable' ), OLIFORGE_FAQ_VERSION, true );
+	}
+
+	private static function is_transfer_screen( $screen ) {
+		return self::POST_TYPE . '_page_' . OliForge_FAQ_Transfer::PAGE === $screen->id;
 	}
 
 	/* ---------- List table ---------- */

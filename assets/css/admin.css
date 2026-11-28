@@ -389,3 +389,113 @@ body.post-type-oliforge_faq .oliforge-faq-copy img {
     vertical-align:middle;
     pointer-events:none
 }
+
+/* Export / Import */
+.oliforge-faq-transfer h2 {
+    margin-top:0;
+    color:var(--oli-ink)
+}
+
+.oliforge-faq-transfer .oliforge-faq-table {
+    border:1px solid var(--oli-border);
+    border-radius:var(--oli-radius);
+    border-spacing:0;
+    box-shadow:none;
+    overflow:hidden
+}
+
+.oliforge-faq-transfer .oliforge-faq-table thead th,
+.oliforge-faq-transfer .oliforge-faq-table thead td {
+    background:#FAFAFB;
+    border-bottom:1px solid var(--oli-border);
+    color:var(--oli-ink);
+    font-weight:600
+}
+
+.oliforge-faq-transfer .oliforge-faq-table th,
+.oliforge-faq-transfer .oliforge-faq-table td {
+    padding:10px;
+    vertical-align:middle
+}
+
+.oliforge-faq-transfer .oliforge-faq-preview td {
+    vertical-align:top
+}
+
+.oliforge-faq-transfer .oliforge-faq-table .check-column {
+    width:2.2em;
+    padding:10px 0 10px 4px
+}
+
+.oliforge-faq-transfer .oliforge-faq-table .check-column input {
+    margin:0 0 0 8px
+}
+
+.oliforge-faq-transfer .oliforge-faq-num {
+    width:110px;
+    text-align:right
+}
+
+.oliforge-faq-transfer select {
+    max-width:100%;
+    width:360px
+}
+
+.oliforge-faq-transfer .oliforge-faq-diff summary {
+    cursor:pointer
+}
+
+.oliforge-faq-transfer .oliforge-faq-diff ul {
+    list-style:disc;
+    margin:4px 0 8px 18px
+}
+
+.oliforge-faq-transfer .oliforge-faq-diff--removed summary {
+    color:#B42318
+}
+
+body.post-type-oliforge_faq .oliforge-faq-secondary {
+    background:#fff;
+    border-color:var(--oli-primary);
+    color:var(--oli-primary);
+    border-radius:var(--oli-radius-sm);
+    margin-left:6px
+}
+
+body.post-type-oliforge_faq .oliforge-faq-secondary:hover,
+body.post-type-oliforge_faq .oliforge-faq-secondary:focus {
+    background:var(--oli-primary);
+    border-color:var(--oli-primary);
+    color:#fff
+}
+
+@media (max-width: 782px) {
+    .oliforge-faq-transfer .oliforge-faq-export .check-column {
+        width:3em
+    }
+
+    .oliforge-faq-transfer .oliforge-faq-num {
+        width:80px
+    }
+
+    .oliforge-faq-transfer .oliforge-faq-preview,
+    .oliforge-faq-transfer .oliforge-faq-preview tbody,
+    .oliforge-faq-transfer .oliforge-faq-preview tr,
+    .oliforge-faq-transfer .oliforge-faq-preview td {
+        display:block;
+        width:auto
+    }
+
+    .oliforge-faq-transfer .oliforge-faq-preview thead {
+        display:none
+    }
+
+    .oliforge-faq-transfer .oliforge-faq-preview tr {
+        border-bottom:1px solid var(--oli-border);
+        padding:6px 0
+    }
+
+    .oliforge-faq-transfer select {
+        width:100%
+    }
+}

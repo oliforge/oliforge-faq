@@ -2,7 +2,7 @@
 /**
  * Plugin Name: OliForge FAQ
  * Description: FAQ sets as a custom post type. Each FAQ post holds questions and answers; output via shortcode, Gutenberg block or Elementor widget, with FAQPage schema.
- * Version:           0.1.0
+ * Version:           0.2.0
  * Author:  OliForge™
  * Text Domain: oliforge-faq
  * Domain Path: /languages
@@ -16,13 +16,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const OLIFORGE_FAQ_VERSION = '0.1.0';
+const OLIFORGE_FAQ_VERSION = '0.2.0';
 define( 'OLIFORGE_FAQ_PATH', plugin_dir_path( __FILE__ ) );
 define( 'OLIFORGE_FAQ_URL', plugin_dir_url( __FILE__ ) );
 
 require_once OLIFORGE_FAQ_PATH . 'includes/class-oliforge-faq-plugin.php';
+require_once OLIFORGE_FAQ_PATH . 'includes/class-oliforge-faq-transfer.php';
 
 OliForge_FAQ_Plugin::instance();
+if ( is_admin() ) {
+	new OliForge_FAQ_Transfer();
+}
 
 register_activation_hook(
 	__FILE__,

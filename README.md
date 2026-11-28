@@ -2,7 +2,7 @@
 
 FAQ sets as a custom post type. Each FAQ post holds questions and answers; place it with a shortcode, a Gutenberg block or an Elementor widget. Outputs `FAQPage` structured data.
 
-**Version:** 0.1.0 · **Requires:** WordPress 6.5+, PHP 7.4+
+**Version:** 0.2.0 · **Requires:** WordPress 6.5+, PHP 7.4+
 
 ## Usage
 
@@ -13,6 +13,10 @@ FAQ sets as a custom post type. Each FAQ post holds questions and answers; place
    - Elementor: the **OliForge FAQ** widget (category *OliForge*).
 
 Only one `FAQPage` JSON-LD block is printed per page, as Google expects. Use `schema="no"` to disable it.
+
+## Export / Import
+
+**FAQ → Export / Import** (also a button above the FAQ list) moves sets between sites as a JSON file. Import shows a preview first. A set with the same title or slug is updated in place (same ID and shortcode); the target can be changed, created as new or skipped. A single set can also be exported from its row in the FAQ list.
 
 ## Admin
 
