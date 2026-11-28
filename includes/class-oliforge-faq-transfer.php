@@ -137,7 +137,8 @@ class OliForge_FAQ_Transfer {
 			self::fail( __( 'Select at least one FAQ to export.', 'oliforge-faq' ) );
 		}
 
-		$name = 'oliforge-faq-' . ( 1 === count( $sets ) && $sets[0]['slug'] ? sanitize_file_name( $sets[0]['slug'] ) . '-' : '' ) . gmdate( 'Y-m-d' ) . '.json';
+		// Date and time in the site's time zone, so that every export gets its own file name.
+		$name = 'oliforge-faq-' . ( 1 === count( $sets ) && $sets[0]['slug'] ? sanitize_file_name( $sets[0]['slug'] ) . '-' : '' ) . wp_date( 'Y-m-d_H-i-s' ) . '.json';
 
 		nocache_headers();
 		header( 'Content-Type: application/json; charset=utf-8' );

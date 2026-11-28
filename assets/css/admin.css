@@ -271,7 +271,19 @@ body.post-type-oliforge_faq .tablenav-pages .total-pages {
     font-weight:600
 }
 
+/* ID column of the FAQ list. On small screens core stacks the cells and a column before the title
+   overlaps its own label, so it is hidden there: the ID is also part of the shortcode. */
+@media (min-width: 783px) {
+    body.post-type-oliforge_faq .wp-list-table .column-oliforge_faq_id {
+        width:80px
+    }
+}
+
 @media (max-width: 782px) {
+    body.post-type-oliforge_faq .wp-list-table tr .column-oliforge_faq_id {
+        display:none !important
+    }
+
     .oliforge-header {
         flex-direction:column;
         align-items:flex-start

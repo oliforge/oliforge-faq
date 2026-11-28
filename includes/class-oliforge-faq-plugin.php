@@ -30,6 +30,7 @@ class OliForge_FAQ_Plugin {
 		add_shortcode( 'oliforge_faq', array( $this, 'shortcode' ) );
 		add_filter( 'manage_' . self::POST_TYPE . '_posts_columns', array( $this, 'columns' ) );
 		add_action( 'manage_' . self::POST_TYPE . '_posts_custom_column', array( $this, 'column_content' ), 10, 2 );
+		add_filter( 'manage_edit-' . self::POST_TYPE . '_sortable_columns', array( $this, 'sortable_columns' ) );
 		add_action( 'elementor/widgets/register', array( $this, 'register_elementor_widget' ) );
 		add_action( 'elementor/elements/categories_registered', array( $this, 'register_elementor_category' ) );
 	}
@@ -230,6 +231,9 @@ class OliForge_FAQ_Plugin {
 	public function columns( $cols ) {
 		$new = array();
 		foreach ( $cols as $k => $v ) {
+			if ( 'title' === $k ) {
+				$new['oliforge_faq_id'] = __( 'ID', 'oliforge-faq' );
+			}
 			$new[ $k ] = $v;
 			if ( 'title' === $k ) {
 				$new['oliforge_faq_count'] = __( 'Questions', 'oliforge-faq' );
@@ -239,8 +243,15 @@ class OliForge_FAQ_Plugin {
 		return $new;
 	}
 
+	public function sortable_columns( $cols ) {
+		$cols['oliforge_faq_id'] = 'ID';
+		return $cols;
+	}
+
 	public function column_content( $col, $post_id ) {
-		if ( 'oliforge_faq_count' === $col ) {
+		if ( 'oliforge_faq_id' === $col ) {
+			echo (int) $post_id;
+		} elseif ( 'oliforge_faq_count' === $col ) {
 			echo (int) count( self::get_items( $post_id ) );
 		} elseif ( 'oliforge_faq_code' === $col ) {
 			echo $this->shortcode_markup( $post_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper.

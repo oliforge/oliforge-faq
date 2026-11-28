@@ -2,7 +2,7 @@
 
 FAQ sets as a custom post type. Each FAQ post holds questions and answers; place it with a shortcode, a Gutenberg block or an Elementor widget. Outputs `FAQPage` structured data.
 
-**Version:** 0.2.0 · **Requires:** WordPress 6.5+, PHP 7.4+
+**Version:** 0.2.2 · **Requires:** WordPress 6.5+, PHP 7.4+
 
 ## Usage
 
@@ -20,7 +20,7 @@ Only one `FAQPage` JSON-LD block is printed per page, as Google expects. Use `sc
 
 ## Admin
 
-The FAQ list and editor use the shared OliForge admin look (header, orange buttons, branded table) and show a copy-able shortcode per FAQ.
+The FAQ list and editor use the shared OliForge admin look (header, orange buttons, branded table) and show the ID and a copy-able shortcode per FAQ.
 
 ## Files
 
