@@ -1,9 +1,52 @@
+/*
+ * By default the FAQ takes fonts, text and link colours from the theme.
+ * Everything else can be changed with these custom properties (FAQ > Appearance, or your own CSS):
+ *
+ *   --oliforge-faq-accent   marker, hover and the border of an open card
+ *   --oliforge-faq-text     text colour
+ *   --oliforge-faq-bg       background of a question
+ *   --oliforge-faq-border   border and line colour
+ *   --oliforge-faq-radius   corner radius of a card
+ *   --oliforge-faq-gap      space between cards
+ *
+ * Modifiers use :where() so that a single class in your CSS is enough to override them.
+ */
 .oliforge-faq { margin: 1.5em 0; }
-.oliforge-faq__item { border: 1px solid #dcdcde; border-radius: 6px; margin: 0 0 .6em; background: #fff; }
-.oliforge-faq__question { cursor: pointer; padding: .9em 2.5em .9em 1em; font-weight: 600; list-style: none; position: relative; }
+.oliforge-faq__item { color: var(--oliforge-faq-text, inherit); }
+.oliforge-faq__question { cursor: pointer; font-weight: 600; list-style: none; position: relative; padding-block: .9em; padding-inline: 1em 2.5em; }
 .oliforge-faq__question::-webkit-details-marker { display: none; }
-.oliforge-faq__question::after { content: "+"; position: absolute; right: 1em; top: 50%; transform: translateY(-50%); font-size: 1.3em; line-height: 1; }
-.oliforge-faq__item[open] > .oliforge-faq__question::after { content: "\2212"; }
-.oliforge-faq__answer { padding: 0 1em 1em; }
+.oliforge-faq__question::after { content: "+"; position: absolute; inset-inline-end: 1em; top: 50%; transform: translateY(-50%); font-size: 1.3em; line-height: 1; color: var(--oliforge-faq-accent, currentColor); }
+:where(.oliforge-faq__item[open]) > .oliforge-faq__question::after { content: "\2212"; }
+.oliforge-faq__question:where(:hover) { color: var(--oliforge-faq-accent, inherit); }
+.oliforge-faq__answer { padding-block: 0 1em; padding-inline: 1em; }
 .oliforge-faq__answer > :first-child { margin-top: 0; }
 .oliforge-faq__answer > :last-child { margin-bottom: 0; }
+
+/* Chevron icon: points down, turns up when the answer is open. */
+:where(.oliforge-faq--icon-chevron) .oliforge-faq__question::after { content: ""; width: .5em; height: .5em; margin-top: -.35em; border-style: solid; border-color: currentColor; border-width: 0 .14em .14em 0; background: none; transform: rotate(45deg); font-size: 1em; color: var(--oliforge-faq-accent, currentColor); transition: transform .15s; }
+:where(.oliforge-faq--icon-chevron) .oliforge-faq__item[open] > .oliforge-faq__question::after { content: ""; margin-top: -.1em; transform: rotate(-135deg); }
+@media (prefers-reduced-motion: reduce) { :where(.oliforge-faq--icon-chevron) .oliforge-faq__question::after { transition: none; } }
+
+/* Cards */
+:where(.oliforge-faq--cards) .oliforge-faq__item { margin: 0 0 var(--oliforge-faq-gap, .6em); border: 1px solid var(--oliforge-faq-border, rgba(127, 127, 127, .35)); border-radius: var(--oliforge-faq-radius, 6px); background: var(--oliforge-faq-bg, transparent); }
+:where(.oliforge-faq--cards) .oliforge-faq__item:where([open]) { border-color: var(--oliforge-faq-accent, var(--oliforge-faq-border, rgba(127, 127, 127, .35))); }
+
+/* Lines */
+:where(.oliforge-faq--lines) .oliforge-faq__item { margin: 0; border-bottom: 1px solid var(--oliforge-faq-border, rgba(127, 127, 127, .35)); background: var(--oliforge-faq-bg, transparent); }
+:where(.oliforge-faq--lines) .oliforge-faq__item:where(:first-child) { border-top: 1px solid var(--oliforge-faq-border, rgba(127, 127, 127, .35)); }
+:where(.oliforge-faq--lines) .oliforge-faq__question { padding-inline: .25em 2.5em; }
+:where(.oliforge-faq--lines) .oliforge-faq__question::after { inset-inline-end: .25em; }
+:where(.oliforge-faq--lines) .oliforge-faq__answer { padding-inline: .25em; }
+
+/* Plain: the browser's own disclosure marker and the theme's styles, nothing else. */
+:where(.oliforge-faq--plain) .oliforge-faq__item { margin: 0 0 var(--oliforge-faq-gap, .3em); }
+:where(.oliforge-faq--plain) .oliforge-faq__question { display: list-item; list-style: revert; padding: .3em 0; }
+:where(.oliforge-faq--plain) .oliforge-faq__question::-webkit-details-marker { display: revert; }
+:where(.oliforge-faq--plain) .oliforge-faq__question::after { content: none; }
+:where(.oliforge-faq--plain) .oliforge-faq__answer { padding: 0 0 .6em; }
+
+/* Colours chosen for a single block win over the site-wide ones. */
+:where(.wp-block-oliforge-faq.has-background) { padding: 1em; }
+.wp-block-oliforge-faq.has-background .oliforge-faq { margin: 0; }
+.wp-block-oliforge-faq.has-background .oliforge-faq__item { background: transparent; }
+.wp-block-oliforge-faq.has-text-color .oliforge-faq__item { color: inherit; }

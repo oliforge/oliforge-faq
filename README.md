@@ -2,17 +2,21 @@
 
 FAQ sets as a custom post type. Each FAQ post holds questions and answers; place it with a shortcode, a Gutenberg block or an Elementor widget. Outputs `FAQPage` structured data.
 
-**Version:** 0.2.2 · **Requires:** WordPress 6.5+, PHP 7.4+
+**Version:** 0.3.0 · **Requires:** WordPress 6.5+, PHP 7.4+
 
 ## Usage
 
 1. Create a set under **FAQ → Add New** and add questions and answers (drag to reorder, basic HTML allowed in answers).
 2. Show it:
-   - Shortcode: `[oliforge_faq id="123" open="none|first|all" schema="yes|no"]`
+   - Shortcode: `[oliforge_faq id="123" open="none|first|all" schema="yes|no" style="cards|lines|plain"]`
    - Gutenberg: the **OliForge FAQ** block (pick the FAQ in the sidebar).
    - Elementor: the **OliForge FAQ** widget (category *OliForge*).
 
 Only one `FAQPage` JSON-LD block is printed per page, as Google expects. Use `schema="no"` to disable it.
+
+## Appearance
+
+Fonts and colors come from the theme. **FAQ → Appearance** (administrators) sets the style (Cards, Lines, Plain), optional colors and sizes with a live preview. They are CSS custom properties (`--oliforge-faq-accent`, `-text`, `-bg`, `-border`, `-radius`, `-gap`). The block also has the editor's color, typography and spacing controls.
 
 ## Export / Import
 

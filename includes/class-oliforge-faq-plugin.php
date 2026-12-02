@@ -20,6 +20,8 @@ class OliForge_FAQ_Plugin {
 
 	private function __construct() {
 		add_action( 'init', array( $this, 'load_textdomain' ) );
+		// Before register_assets(), which reads the settings.
+		add_action( 'init', array( 'OliForge_FAQ_Appearance', 'maybe_install' ), 5 );
 		add_action( 'init', array( $this, 'register_post_type' ) );
 		add_action( 'init', array( $this, 'register_block' ) );
 		add_action( 'init', array( $this, 'register_assets' ) );
@@ -27,6 +29,7 @@ class OliForge_FAQ_Plugin {
 		add_action( 'save_post_' . self::POST_TYPE, array( $this, 'save_items' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'admin_assets' ) );
 		add_action( 'admin_notices', array( $this, 'render_header' ) );
+		add_action( 'admin_notices', array( $this, 'render_save_error' ) );
 		add_shortcode( 'oliforge_faq', array( $this, 'shortcode' ) );
 		add_filter( 'manage_' . self::POST_TYPE . '_posts_columns', array( $this, 'columns' ) );
 		add_action( 'manage_' . self::POST_TYPE . '_posts_custom_column', array( $this, 'column_content' ), 10, 2 );
@@ -61,6 +64,7 @@ class OliForge_FAQ_Plugin {
 				'show_ui'             => true,
 				'show_in_menu'        => true,
 				'show_in_rest'        => true,
+				'rest_controller_class' => 'OliForge_FAQ_REST_Controller',
 				'exclude_from_search' => true,
 				'menu_icon'           => 'dashicons-editor-help',
 				'menu_position'       => 25,
@@ -110,8 +114,10 @@ class OliForge_FAQ_Plugin {
 			$sub = __( 'List', 'oliforge-faq' );
 		} elseif ( 'post' === $screen->base ) {
 			$sub = __( 'Editor', 'oliforge-faq' );
-		} elseif ( self::is_transfer_screen( $screen ) ) {
+		} elseif ( self::is_plugin_screen( $screen, OliForge_FAQ_Transfer::PAGE ) ) {
 			$sub = __( 'Export / Import', 'oliforge-faq' );
+		} elseif ( self::is_plugin_screen( $screen, OliForge_FAQ_Appearance::PAGE ) ) {
+			$sub = __( 'Appearance', 'oliforge-faq' );
 		} else {
 			return;
 		}
@@ -146,6 +152,8 @@ class OliForge_FAQ_Plugin {
 		$items = self::get_items( $post->ID );
 		?>
 		<div id="oliforge-faq-items" class="oliforge-faq-admin">
+			<?php // Filled by admin.js on submit. It comes first, so PHP's max_input_vars cannot cut it off. ?>
+			<input type="hidden" name="oliforge_faq_items_json" value="">
 			<div class="oliforge-faq-rows">
 				<?php foreach ( $items as $i => $item ) : ?>
 					<?php $this->render_row( $i, $item['q'], isset( $item['a'] ) ? $item['a'] : '' ); ?>
@@ -155,6 +163,7 @@ class OliForge_FAQ_Plugin {
 			<script type="text/template" id="oliforge-faq-template">
 				<?php $this->render_row( '__INDEX__', '', '' ); ?>
 			</script>
+			<input type="hidden" name="oliforge_faq_items_end" value="1">
 		</div>
 		<?php
 	}
@@ -183,26 +192,60 @@ class OliForge_FAQ_Plugin {
 			return;
 		}
 
+		$raw = $this->submitted_items();
+		if ( null === $raw ) {
+			// The submitted data is incomplete: keep what is saved instead of losing questions.
+			set_transient( 'oliforge_faq_save_error_' . get_current_user_id(), (int) $post_id, MINUTE_IN_SECONDS );
+			return;
+		}
+
 		$clean = array();
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized per field below.
-		$raw = isset( $_POST['oliforge_faq_items'] ) ? wp_unslash( $_POST['oliforge_faq_items'] ) : array();
-		if ( is_array( $raw ) ) {
-			foreach ( $raw as $row ) {
-				if ( ! is_array( $row ) ) {
-					continue;
-				}
-				$q = isset( $row['q'] ) ? sanitize_text_field( $row['q'] ) : '';
-				if ( '' === $q ) {
-					continue;
-				}
-				$clean[] = array(
-					'q' => $q,
-					'a' => isset( $row['a'] ) ? wp_kses_post( $row['a'] ) : '',
-				);
+		foreach ( $raw as $row ) {
+			if ( ! is_array( $row ) ) {
+				continue;
 			}
+			$q = isset( $row['q'] ) && is_string( $row['q'] ) ? sanitize_text_field( $row['q'] ) : '';
+			if ( '' === $q ) {
+				continue;
+			}
+			$clean[] = array(
+				'q' => $q,
+				'a' => isset( $row['a'] ) && is_string( $row['a'] ) ? wp_kses_post( $row['a'] ) : '',
+			);
 		}
 		// update_post_meta() removes slashes, so add them to keep backslashes in the text.
 		update_post_meta( $post_id, self::META_KEY, wp_slash( $clean ) );
+	}
+
+	/**
+	 * Questions and answers from the editor form. The nonce is checked by the caller.
+	 *
+	 * @return array|null Unsanitized rows, or null when the request does not hold all of them.
+	 */
+	private function submitted_items() {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- verified in save_items().
+		// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- every field is sanitized by the caller.
+		if ( isset( $_POST['oliforge_faq_items_json'] ) && '' !== $_POST['oliforge_faq_items_json'] ) {
+			$json = wp_unslash( $_POST['oliforge_faq_items_json'] );
+			$rows = is_string( $json ) ? json_decode( $json, true ) : null;
+			return is_array( $rows ) ? $rows : null;
+		}
+		// Without JavaScript the rows arrive as separate fields, followed by the end marker.
+		if ( ! isset( $_POST['oliforge_faq_items_end'] ) ) {
+			return null;
+		}
+		return isset( $_POST['oliforge_faq_items'] ) && is_array( $_POST['oliforge_faq_items'] ) ? wp_unslash( $_POST['oliforge_faq_items'] ) : array();
+		// phpcs:enable
+	}
+
+	public function render_save_error() {
+		$screen = get_current_screen();
+		$key    = 'oliforge_faq_save_error_' . get_current_user_id();
+		if ( ! $screen || self::POST_TYPE !== $screen->post_type || 'post' !== $screen->base || ! get_transient( $key ) ) {
+			return;
+		}
+		delete_transient( $key );
+		echo '<div class="notice notice-error"><p>' . esc_html__( 'The questions were not saved because the server did not receive all of them. The previous version is unchanged. Enable JavaScript or raise max_input_vars in PHP.', 'oliforge-faq' ) . '</p></div>';
 	}
 
 	public function admin_assets( $hook ) {
@@ -210,20 +253,28 @@ class OliForge_FAQ_Plugin {
 		if ( ! $screen || self::POST_TYPE !== $screen->post_type ) {
 			return;
 		}
-		$transfer = self::is_transfer_screen( $screen );
-		if ( ! $transfer && ! in_array( $hook, array( 'post.php', 'post-new.php', 'edit.php' ), true ) ) {
+		$transfer   = self::is_plugin_screen( $screen, OliForge_FAQ_Transfer::PAGE );
+		$appearance = self::is_plugin_screen( $screen, OliForge_FAQ_Appearance::PAGE );
+		if ( ! $transfer && ! $appearance && ! in_array( $hook, array( 'post.php', 'post-new.php', 'edit.php' ), true ) ) {
 			return;
 		}
 		wp_enqueue_style( 'oliforge-faq-admin', OLIFORGE_FAQ_URL . 'assets/css/admin.css', array(), OLIFORGE_FAQ_VERSION );
 		wp_enqueue_script( 'oliforge-faq-copy', OLIFORGE_FAQ_URL . 'assets/js/copy.js', array(), OLIFORGE_FAQ_VERSION, true );
+		if ( $appearance ) {
+			// The preview uses the front-end stylesheet; its values are set by the script.
+			wp_enqueue_style( 'oliforge-faq-preview', OLIFORGE_FAQ_URL . 'assets/css/frontend.css', array(), OLIFORGE_FAQ_VERSION );
+			wp_enqueue_style( 'wp-color-picker' );
+			wp_enqueue_script( 'oliforge-faq-appearance', OLIFORGE_FAQ_URL . 'assets/js/appearance.js', array( 'jquery', 'wp-color-picker' ), OLIFORGE_FAQ_VERSION, true );
+			return;
+		}
 		if ( $transfer || 'edit.php' === $hook ) {
 			return;
 		}
 		wp_enqueue_script( 'oliforge-faq-admin', OLIFORGE_FAQ_URL . 'assets/js/admin.js', array( 'jquery', 'jquery-ui-sortable' ), OLIFORGE_FAQ_VERSION, true );
 	}
 
-	private static function is_transfer_screen( $screen ) {
-		return self::POST_TYPE . '_page_' . OliForge_FAQ_Transfer::PAGE === $screen->id;
+	private static function is_plugin_screen( $screen, $page ) {
+		return self::POST_TYPE . '_page_' . $page === $screen->id;
 	}
 
 	/* ---------- List table ---------- */
@@ -262,6 +313,10 @@ class OliForge_FAQ_Plugin {
 
 	public function register_assets() {
 		wp_register_style( 'oliforge-faq', OLIFORGE_FAQ_URL . 'assets/css/frontend.css', array(), OLIFORGE_FAQ_VERSION );
+		$css = OliForge_FAQ_Appearance::inline_css();
+		if ( $css ) {
+			wp_add_inline_style( 'oliforge-faq', $css );
+		}
 	}
 
 	public function shortcode( $atts ) {
@@ -270,21 +325,25 @@ class OliForge_FAQ_Plugin {
 				'id'     => 0,
 				'open'   => 'none',
 				'schema' => 'yes',
+				'style'  => '',
+				'icon'   => '',
 			),
 			$atts,
 			'oliforge_faq'
 		);
-		return self::render( (int) $atts['id'], $atts['open'], 'no' !== strtolower( $atts['schema'] ) );
+		return self::render( (int) $atts['id'], $atts['open'], 'no' !== strtolower( $atts['schema'] ), strtolower( $atts['style'] ), strtolower( $atts['icon'] ) );
 	}
 
 	/**
 	 * @param int    $post_id FAQ post ID.
 	 * @param string $open    none|first|all.
 	 * @param bool   $schema  Output FAQPage JSON-LD.
+	 * @param string $look    cards|lines|plain, or empty for the site-wide setting.
+	 * @param string $icon    plus|chevron, or empty for the site-wide setting.
 	 */
-	public static function render( $post_id, $open = 'none', $schema = true ) {
+	public static function render( $post_id, $open = 'none', $schema = true, $look = '', $icon = '' ) {
 		$post = $post_id ? get_post( $post_id ) : null;
-		if ( ! $post || self::POST_TYPE !== $post->post_type || 'publish' !== $post->post_status ) {
+		if ( ! $post || self::POST_TYPE !== $post->post_type || 'publish' !== $post->post_status || post_password_required( $post ) ) {
 			return '';
 		}
 		$items = self::get_items( $post_id );
@@ -294,7 +353,14 @@ class OliForge_FAQ_Plugin {
 
 		wp_enqueue_style( 'oliforge-faq' );
 
-		$html = '<div class="oliforge-faq" data-faq-id="' . (int) $post_id . '">';
+		if ( ! array_key_exists( $look, OliForge_FAQ_Appearance::looks() ) ) {
+			$look = OliForge_FAQ_Appearance::get()['look'];
+		}
+		if ( ! array_key_exists( $icon, OliForge_FAQ_Appearance::icons() ) ) {
+			$icon = OliForge_FAQ_Appearance::get()['icon'];
+		}
+
+		$html = '<div class="oliforge-faq oliforge-faq--' . esc_attr( $look ) . ' oliforge-faq--icon-' . esc_attr( $icon ) . '" data-faq-id="' . (int) $post_id . '">';
 		$ld   = array();
 		foreach ( $items as $i => $item ) {
 			$is_open = 'all' === $open || ( 'first' === $open && 0 === $i );
@@ -337,7 +403,7 @@ class OliForge_FAQ_Plugin {
 		wp_register_script(
 			'oliforge-faq-block-editor',
 			OLIFORGE_FAQ_URL . 'blocks/faq/editor.js',
-			array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-data', 'wp-core-data', 'wp-server-side-render', 'wp-i18n' ),
+			array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-data', 'wp-core-data', 'wp-server-side-render', 'wp-i18n', 'wp-html-entities' ),
 			OLIFORGE_FAQ_VERSION,
 			true
 		);
@@ -355,9 +421,11 @@ class OliForge_FAQ_Plugin {
 				'faqId'  => 0,
 				'open'   => 'none',
 				'schema' => true,
+				'look'   => '',
+				'icon'   => '',
 			)
 		);
-		$html = self::render( (int) $attrs['faqId'], $attrs['open'], (bool) $attrs['schema'] );
+		$html = self::render( (int) $attrs['faqId'], $attrs['open'], (bool) $attrs['schema'], (string) $attrs['look'], (string) $attrs['icon'] );
 		return $html ? '<div ' . get_block_wrapper_attributes() . '>' . $html . '</div>' : '';
 	}
 

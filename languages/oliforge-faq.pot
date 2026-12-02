@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: OliForge FAQ 0.2.2\n"
+"Project-Id-Version: OliForge FAQ 0.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/oliforge-faq\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T14:53:55+00:00\n"
+"POT-Creation-Date: 2026-12-02T09:13:27+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: oliforge-faq\n"
@@ -17,7 +17,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: oliforge-faq.php
 #: includes/class-oliforge-faq-elementor-widget.php:13
-#: blocks/faq/editor.js:57
+#: blocks/faq/editor.js:81
 msgid "OliForge FAQ"
 msgstr ""
 
@@ -31,348 +31,603 @@ msgstr ""
 msgid "OliForge™"
 msgstr ""
 
-#: includes/class-oliforge-faq-elementor-widget.php:29
-#: blocks/faq/editor.js:17
-msgid "— Select FAQ —"
+#: includes/class-oliforge-faq-appearance.php:39
+#: blocks/faq/editor.js:42
+msgid "Cards"
 msgstr ""
 
-#: includes/class-oliforge-faq-elementor-widget.php:46
-#: includes/class-oliforge-faq-elementor-widget.php:51
-#: includes/class-oliforge-faq-plugin.php:50
-#: includes/class-oliforge-faq-plugin.php:51
-#: includes/class-oliforge-faq-plugin.php:128
-#: includes/class-oliforge-faq-transfer.php:457
-#: blocks/faq/editor.js:30
-msgid "FAQ"
+#: includes/class-oliforge-faq-appearance.php:40
+#: blocks/faq/editor.js:43
+msgid "Lines"
 msgstr ""
 
-#: includes/class-oliforge-faq-elementor-widget.php:60
-#: blocks/faq/editor.js:36
-msgid "Initially open"
+#: includes/class-oliforge-faq-appearance.php:41
+#: blocks/faq/editor.js:44
+msgid "Plain"
 msgstr ""
 
-#: includes/class-oliforge-faq-elementor-widget.php:63
-#: blocks/faq/editor.js:39
-msgid "None"
+#: includes/class-oliforge-faq-appearance.php:48
+#: blocks/faq/editor.js:53
+msgid "Plus / minus"
 msgstr ""
 
-#: includes/class-oliforge-faq-elementor-widget.php:64
-#: blocks/faq/editor.js:40
-msgid "First item"
+#: includes/class-oliforge-faq-appearance.php:49
+#: blocks/faq/editor.js:54
+msgid "Chevron (down / up)"
 msgstr ""
 
-#: includes/class-oliforge-faq-elementor-widget.php:65
-#: blocks/faq/editor.js:41
-msgid "All items"
+#: includes/class-oliforge-faq-appearance.php:131
+#: includes/class-oliforge-faq-appearance.php:132
+#: includes/class-oliforge-faq-plugin.php:120
+msgid "Appearance"
 msgstr ""
 
-#: includes/class-oliforge-faq-elementor-widget.php:73
-#: blocks/faq/editor.js:46
-msgid "Output FAQPage schema"
+#: includes/class-oliforge-faq-appearance.php:156
+msgid "Each question in its own box."
 msgstr ""
 
-#: includes/class-oliforge-faq-elementor-widget.php:81
+#: includes/class-oliforge-faq-appearance.php:157
+msgid "Questions separated by thin lines."
+msgstr ""
+
+#: includes/class-oliforge-faq-appearance.php:158
+msgid "No decoration: the theme and the browser decide."
+msgstr ""
+
+#: includes/class-oliforge-faq-appearance.php:161
+#: includes/class-oliforge-faq-elementor-widget.php:145
+msgid "Accent color"
+msgstr ""
+
+#: includes/class-oliforge-faq-appearance.php:162
+msgid "Text color"
+msgstr ""
+
+#: includes/class-oliforge-faq-appearance.php:163
+#: includes/class-oliforge-faq-elementor-widget.php:137
+msgid "Background"
+msgstr ""
+
+#: includes/class-oliforge-faq-appearance.php:164
+msgid "Border and lines"
+msgstr ""
+
+#: includes/class-oliforge-faq-appearance.php:167
+msgid "Corner radius (cards)"
+msgstr ""
+
+#: includes/class-oliforge-faq-appearance.php:168
+msgid "Space between questions"
+msgstr ""
+
+#: includes/class-oliforge-faq-appearance.php:176
+msgid "These are the defaults for the whole site."
+msgstr ""
+
+#: includes/class-oliforge-faq-appearance.php:177
+msgid "Individual settings for a single FAQ can be set right in the editor: in the block settings, in the Elementor widget (Content and Style tabs) or in the shortcode. They override the settings on this page."
+msgstr ""
+
+#: includes/class-oliforge-faq-appearance.php:183
+#: includes/class-oliforge-faq-appearance.php:185
+#: includes/class-oliforge-faq-elementor-widget.php:62
+#: includes/class-oliforge-faq-elementor-widget.php:101
+#: blocks/faq/editor.js:38
 msgid "Style"
 msgstr ""
 
-#: includes/class-oliforge-faq-elementor-widget.php:86
-msgid "Question typography"
+#: includes/class-oliforge-faq-appearance.php:194
+#: includes/class-oliforge-faq-appearance.php:196
+#: includes/class-oliforge-faq-elementor-widget.php:71
+#: blocks/faq/editor.js:49
+msgid "Icon"
+msgstr ""
+
+#: includes/class-oliforge-faq-appearance.php:205
+msgid "Colors and sizes"
+msgstr ""
+
+#: includes/class-oliforge-faq-appearance.php:206
+msgid "Leave a field empty to use the theme."
+msgstr ""
+
+#: includes/class-oliforge-faq-appearance.php:222
+msgid "Save changes"
+msgstr ""
+
+#: includes/class-oliforge-faq-appearance.php:223
+msgid "Clear colors and sizes"
+msgstr ""
+
+#: includes/class-oliforge-faq-appearance.php:230
+msgid "Preview"
+msgstr ""
+
+#: includes/class-oliforge-faq-appearance.php:231
+msgid "Preview background"
+msgstr ""
+
+#: includes/class-oliforge-faq-appearance.php:232
+msgid "Light page"
+msgstr ""
+
+#: includes/class-oliforge-faq-appearance.php:233
+msgid "Dark page"
+msgstr ""
+
+#: includes/class-oliforge-faq-appearance.php:239
+msgid "How long does delivery take?"
+msgstr ""
+
+#: includes/class-oliforge-faq-appearance.php:240
+msgid "Usually two working days."
+msgstr ""
+
+#: includes/class-oliforge-faq-appearance.php:243
+msgid "Can I return an item?"
+msgstr ""
+
+#: includes/class-oliforge-faq-appearance.php:244
+msgid "Yes, within 14 days."
+msgstr ""
+
+#: includes/class-oliforge-faq-appearance.php:248
+msgid "On your site the fonts and link colors come from the theme."
+msgstr ""
+
+#: includes/class-oliforge-faq-appearance.php:252
+msgid "One FAQ with its own style"
+msgstr ""
+
+#: includes/class-oliforge-faq-appearance.php:253
+msgid "Shortcode:"
+msgstr ""
+
+#: includes/class-oliforge-faq-appearance.php:254
+msgid "The block and the Elementor widget have the same choice in their settings."
+msgstr ""
+
+#: includes/class-oliforge-faq-appearance.php:255
+msgid "Own CSS"
+msgstr ""
+
+#: includes/class-oliforge-faq-elementor-widget.php:31
+#: blocks/faq/editor.js:19
+msgid "— Select FAQ —"
+msgstr ""
+
+#: includes/class-oliforge-faq-elementor-widget.php:48
+#: includes/class-oliforge-faq-elementor-widget.php:53
+#: includes/class-oliforge-faq-plugin.php:53
+#: includes/class-oliforge-faq-plugin.php:54
+#: includes/class-oliforge-faq-plugin.php:134
+#: includes/class-oliforge-faq-transfer.php:519
+#: blocks/faq/editor.js:32
+msgid "FAQ"
+msgstr ""
+
+#: includes/class-oliforge-faq-elementor-widget.php:64
+#: includes/class-oliforge-faq-elementor-widget.php:73
+#: blocks/faq/editor.js:41
+#: blocks/faq/editor.js:52
+msgid "Site default"
+msgstr ""
+
+#: includes/class-oliforge-faq-elementor-widget.php:80
+#: blocks/faq/editor.js:59
+msgid "Initially open"
+msgstr ""
+
+#: includes/class-oliforge-faq-elementor-widget.php:83
+#: blocks/faq/editor.js:62
+msgid "None"
+msgstr ""
+
+#: includes/class-oliforge-faq-elementor-widget.php:84
+#: blocks/faq/editor.js:63
+msgid "First item"
+msgstr ""
+
+#: includes/class-oliforge-faq-elementor-widget.php:85
+#: blocks/faq/editor.js:64
+msgid "All items"
 msgstr ""
 
 #: includes/class-oliforge-faq-elementor-widget.php:93
+#: blocks/faq/editor.js:69
+msgid "Output FAQPage schema"
+msgstr ""
+
+#: includes/class-oliforge-faq-elementor-widget.php:106
+msgid "Question typography"
+msgstr ""
+
+#: includes/class-oliforge-faq-elementor-widget.php:113
 msgid "Question color"
 msgstr ""
 
-#: includes/class-oliforge-faq-elementor-widget.php:101
+#: includes/class-oliforge-faq-elementor-widget.php:121
 msgid "Answer color"
 msgstr ""
 
-#: includes/class-oliforge-faq-elementor-widget.php:109
+#: includes/class-oliforge-faq-elementor-widget.php:129
+msgid "Question hover color"
+msgstr ""
+
+#: includes/class-oliforge-faq-elementor-widget.php:146
+msgid "The + marker and the border of an open card."
+msgstr ""
+
+#: includes/class-oliforge-faq-elementor-widget.php:154
 msgid "Border color"
 msgstr ""
 
-#: includes/class-oliforge-faq-elementor-widget.php:121
+#: includes/class-oliforge-faq-elementor-widget.php:162
+msgid "Corner radius"
+msgstr ""
+
+#: includes/class-oliforge-faq-elementor-widget.php:163
+msgid "Cards style only."
+msgstr ""
+
+#: includes/class-oliforge-faq-elementor-widget.php:173
+msgid "Space between items"
+msgstr ""
+
+#: includes/class-oliforge-faq-elementor-widget.php:174
+msgid "Cards and Plain styles."
+msgstr ""
+
+#: includes/class-oliforge-faq-elementor-widget.php:188
 msgid "Select an FAQ in the widget settings."
 msgstr ""
 
-#: includes/class-oliforge-faq-plugin.php:52
+#: includes/class-oliforge-faq-plugin.php:55
 msgid "Add New FAQ"
 msgstr ""
 
-#: includes/class-oliforge-faq-plugin.php:53
+#: includes/class-oliforge-faq-plugin.php:56
 msgid "Edit FAQ"
 msgstr ""
 
-#: includes/class-oliforge-faq-plugin.php:54
+#: includes/class-oliforge-faq-plugin.php:57
 msgid "New FAQ"
 msgstr ""
 
-#: includes/class-oliforge-faq-plugin.php:55
+#: includes/class-oliforge-faq-plugin.php:58
 msgid "All FAQs"
 msgstr ""
 
-#: includes/class-oliforge-faq-plugin.php:56
+#: includes/class-oliforge-faq-plugin.php:59
 msgid "Search FAQs"
 msgstr ""
 
-#: includes/class-oliforge-faq-plugin.php:57
+#: includes/class-oliforge-faq-plugin.php:60
 msgid "No FAQs found."
 msgstr ""
 
-#: includes/class-oliforge-faq-plugin.php:93
+#: includes/class-oliforge-faq-plugin.php:97
 msgid "Questions & Answers"
 msgstr ""
 
-#: includes/class-oliforge-faq-plugin.php:94
+#: includes/class-oliforge-faq-plugin.php:98
 msgid "Usage"
 msgstr ""
 
-#: includes/class-oliforge-faq-plugin.php:100
+#: includes/class-oliforge-faq-plugin.php:104
 msgid "Copy shortcode"
 msgstr ""
 
-#: includes/class-oliforge-faq-plugin.php:101
+#: includes/class-oliforge-faq-plugin.php:105
 msgid "Copy"
 msgstr ""
 
-#: includes/class-oliforge-faq-plugin.php:110
+#: includes/class-oliforge-faq-plugin.php:114
 msgid "List"
 msgstr ""
 
-#: includes/class-oliforge-faq-plugin.php:112
+#: includes/class-oliforge-faq-plugin.php:116
 msgid "Editor"
 msgstr ""
 
-#: includes/class-oliforge-faq-plugin.php:114
-#: includes/class-oliforge-faq-transfer.php:35
-#: includes/class-oliforge-faq-transfer.php:36
-#: includes/class-oliforge-faq-transfer.php:49
+#: includes/class-oliforge-faq-plugin.php:118
+#: includes/class-oliforge-faq-transfer.php:40
+#: includes/class-oliforge-faq-transfer.php:41
+#: includes/class-oliforge-faq-transfer.php:54
 msgid "Export / Import"
 msgstr ""
 
-#: includes/class-oliforge-faq-plugin.php:121
-#: includes/class-oliforge-faq-plugin.php:123
+#: includes/class-oliforge-faq-plugin.php:127
+#: includes/class-oliforge-faq-plugin.php:129
 msgid "OliForge"
 msgstr ""
 
-#: includes/class-oliforge-faq-plugin.php:124
+#: includes/class-oliforge-faq-plugin.php:130
 msgid "Engineering without complexity."
 msgstr ""
 
-#: includes/class-oliforge-faq-plugin.php:137
+#: includes/class-oliforge-faq-plugin.php:143
 msgid "Save the FAQ to get its shortcode."
 msgstr ""
 
-#: includes/class-oliforge-faq-plugin.php:141
+#: includes/class-oliforge-faq-plugin.php:147
 msgid "Or use the \"FAQ\" block in Gutenberg / the \"OliForge FAQ\" widget in Elementor."
 msgstr ""
 
-#: includes/class-oliforge-faq-plugin.php:154
+#: includes/class-oliforge-faq-plugin.php:162
 msgid "Add question"
 msgstr ""
 
-#: includes/class-oliforge-faq-plugin.php:166
+#: includes/class-oliforge-faq-plugin.php:175
 msgid "Drag to reorder"
 msgstr ""
 
-#: includes/class-oliforge-faq-plugin.php:167
+#: includes/class-oliforge-faq-plugin.php:176
 msgid "Question"
 msgstr ""
 
-#: includes/class-oliforge-faq-plugin.php:168
+#: includes/class-oliforge-faq-plugin.php:177
 msgid "Remove"
 msgstr ""
 
-#: includes/class-oliforge-faq-plugin.php:170
+#: includes/class-oliforge-faq-plugin.php:179
 msgid "Answer (basic HTML allowed)"
 msgstr ""
 
-#: includes/class-oliforge-faq-plugin.php:235
+#: includes/class-oliforge-faq-plugin.php:248
+msgid "The questions were not saved because the server did not receive all of them. The previous version is unchanged. Enable JavaScript or raise max_input_vars in PHP."
+msgstr ""
+
+#: includes/class-oliforge-faq-plugin.php:286
 msgid "ID"
 msgstr ""
 
-#: includes/class-oliforge-faq-plugin.php:239
-#: includes/class-oliforge-faq-transfer.php:458
+#: includes/class-oliforge-faq-plugin.php:290
+#: includes/class-oliforge-faq-transfer.php:520
 msgid "Questions"
 msgstr ""
 
-#: includes/class-oliforge-faq-plugin.php:240
+#: includes/class-oliforge-faq-plugin.php:291
 msgid "Shortcode"
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:80
-#: includes/class-oliforge-faq-transfer.php:445
+#: includes/class-oliforge-faq-rest-controller.php:31
+msgid "You are not allowed to list FAQs."
+msgstr ""
+
+#: includes/class-oliforge-faq-transfer.php:85
+#: includes/class-oliforge-faq-transfer.php:507
 msgid "Export"
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:101
+#: includes/class-oliforge-faq-transfer.php:106
 msgid "You are not allowed to export or import FAQs."
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:137
+#: includes/class-oliforge-faq-transfer.php:142
 msgid "Select at least one FAQ to export."
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:168
+#: includes/class-oliforge-faq-transfer.php:180
+msgid "The file is empty."
+msgstr ""
+
+#: includes/class-oliforge-faq-transfer.php:183
+msgid "The file is not valid UTF-8 text. Export it again and do not open it in a program that changes the encoding."
+msgstr ""
+
+#. translators: %s: technical JSON error message.
+#: includes/class-oliforge-faq-transfer.php:188
+#, php-format
+msgid "The file is not valid JSON (%s). It may be damaged or edited by hand."
+msgstr ""
+
+#: includes/class-oliforge-faq-transfer.php:192
 msgid "This is not an OliForge FAQ export file."
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:171
+#: includes/class-oliforge-faq-transfer.php:195
 msgid "This file was made by a different version of the plugin. Update OliForge FAQ on both sites."
 msgstr ""
 
+#. translators: %d: maximum number of FAQs in one file.
+#: includes/class-oliforge-faq-transfer.php:199
+#, php-format
+msgid "The file has more than %d FAQs. Export fewer FAQs at a time."
+msgstr ""
+
+#. translators: %s: position of the FAQ in the file.
 #: includes/class-oliforge-faq-transfer.php:207
+#, php-format
+msgid "FAQ %s was skipped: it has no title or no list of questions."
+msgstr ""
+
+#. translators: %s: position of the FAQ in the file.
+#: includes/class-oliforge-faq-transfer.php:213
+#, php-format
+msgid "FAQ %s was skipped: the title is empty or longer than 200 characters."
+msgstr ""
+
+#. translators: 1: FAQ title, 2: maximum number of questions.
+#: includes/class-oliforge-faq-transfer.php:218
+#, php-format
+msgid "\"%1$s\" was skipped: it has more than %2$d questions."
+msgstr ""
+
+#. translators: 1: FAQ title, 2: number of questions.
+#: includes/class-oliforge-faq-transfer.php:241
+#, php-format
+msgid "\"%1$s\": %2$d question was left out (empty, too long or in the wrong format)."
+msgid_plural "\"%1$s\": %2$d questions were left out (empty, too long or in the wrong format)."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: FAQ title.
+#: includes/class-oliforge-faq-transfer.php:246
+#, php-format
+msgid "\"%s\" was skipped: it has no valid questions."
+msgstr ""
+
+#: includes/class-oliforge-faq-transfer.php:258
 msgid "The file contains no FAQ with a title and questions."
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:289
+#: includes/class-oliforge-faq-transfer.php:344
 msgid "Choose an export file to upload."
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:292
+#: includes/class-oliforge-faq-transfer.php:347
 msgid "The file is larger than 1 MB."
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:324
+#: includes/class-oliforge-faq-transfer.php:352
+msgid "Choose the .json file that was made by FAQ > Export."
+msgstr ""
+
+#: includes/class-oliforge-faq-transfer.php:386
 msgid "This import has expired or was already applied. Upload the file again."
 msgstr ""
 
 #. translators: 1: FAQ title, 2: error message.
-#: includes/class-oliforge-faq-transfer.php:371
+#: includes/class-oliforge-faq-transfer.php:433
 #, php-format
 msgid "\"%1$s\" was not created: %2$s"
 msgstr ""
 
 #. translators: 1: FAQ title, 2: number of questions, 3: shortcode.
-#: includes/class-oliforge-faq-transfer.php:377
+#: includes/class-oliforge-faq-transfer.php:439
 #, php-format
 msgid "Created \"%1$s\" (questions: %2$d). Shortcode: %3$s"
 msgstr ""
 
 #. translators: %s: FAQ title.
-#: includes/class-oliforge-faq-transfer.php:386
+#: includes/class-oliforge-faq-transfer.php:448
 #, php-format
 msgid "\"%s\" was skipped: the selected FAQ cannot be updated."
 msgstr ""
 
 #. translators: %s: FAQ title.
-#: includes/class-oliforge-faq-transfer.php:392
+#: includes/class-oliforge-faq-transfer.php:454
 #, php-format
 msgid "\"%s\" was skipped: another set from the file already updated the selected FAQ."
 msgstr ""
 
 #. translators: 1: FAQ title, 2: post ID, 3: number of questions.
-#: includes/class-oliforge-faq-transfer.php:400
+#: includes/class-oliforge-faq-transfer.php:462
 #, php-format
 msgid "Updated \"%1$s\" (ID %2$d, questions: %3$d)."
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:404
+#: includes/class-oliforge-faq-transfer.php:466
 msgid "Nothing was imported: every set was skipped."
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:447
+#: includes/class-oliforge-faq-transfer.php:509
 msgid "There are no FAQs yet."
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:449
+#: includes/class-oliforge-faq-transfer.php:511
 msgid "Download the selected FAQs as one file, then upload it on another site."
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:456
+#: includes/class-oliforge-faq-transfer.php:518
 msgid "Select all"
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:475
+#: includes/class-oliforge-faq-transfer.php:537
 msgid "Download export file"
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:481
-#: includes/class-oliforge-faq-transfer.php:557
+#: includes/class-oliforge-faq-transfer.php:543
+#: includes/class-oliforge-faq-transfer.php:629
 msgid "Import"
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:482
+#: includes/class-oliforge-faq-transfer.php:544
 msgid "Upload an export file. Nothing is changed until you check the preview and confirm."
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:487
+#: includes/class-oliforge-faq-transfer.php:549
 msgid "Upload and preview"
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:499
+#: includes/class-oliforge-faq-transfer.php:561
 msgid "Import preview"
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:500
+#: includes/class-oliforge-faq-transfer.php:562
 msgid "Updating replaces all questions of the selected FAQ. Its ID, title, status and shortcode stay the same."
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:502
+#: includes/class-oliforge-faq-transfer.php:565
+msgid "Some of the file was not read and will not be imported:"
+msgstr ""
+
+#: includes/class-oliforge-faq-transfer.php:574
 msgid "Download a copy of the current versions first"
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:511
+#: includes/class-oliforge-faq-transfer.php:583
 msgid "FAQ in the file"
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:512
+#: includes/class-oliforge-faq-transfer.php:584
 msgid "Compared with the suggested FAQ"
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:513
+#: includes/class-oliforge-faq-transfer.php:585
 msgid "What to do"
 msgstr ""
 
 #. translators: %d: number of questions.
-#: includes/class-oliforge-faq-transfer.php:533
+#: includes/class-oliforge-faq-transfer.php:605
 #, php-format
 msgid "Questions: %d"
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:540
+#: includes/class-oliforge-faq-transfer.php:612
 msgid "Skip"
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:541
+#: includes/class-oliforge-faq-transfer.php:613
 msgid "Create a new FAQ"
 msgstr ""
 
 #. translators: 1: FAQ title, 2: post ID.
-#: includes/class-oliforge-faq-transfer.php:546
+#: includes/class-oliforge-faq-transfer.php:618
 #, php-format
 msgid "Update: %1$s (ID %2$d)"
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:558
+#: includes/class-oliforge-faq-transfer.php:630
 msgid "Cancel"
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:567
+#: includes/class-oliforge-faq-transfer.php:639
 msgid "No FAQ with this title or slug."
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:571
+#: includes/class-oliforge-faq-transfer.php:643
 msgid "No changes."
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:575
+#: includes/class-oliforge-faq-transfer.php:647
 msgid "Added"
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:576
+#: includes/class-oliforge-faq-transfer.php:648
 msgid "Answer changed"
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:577
+#: includes/class-oliforge-faq-transfer.php:649
 msgid "Removed"
 msgstr ""
 
-#: includes/class-oliforge-faq-transfer.php:592
+#: includes/class-oliforge-faq-transfer.php:664
 msgid "Same questions and answers in a different order."
 msgstr ""
 
-#: blocks/faq/editor.js:28
+#: blocks/faq/editor.js:30
 msgid "FAQ settings"
 msgstr ""
 

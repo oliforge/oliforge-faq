@@ -27,3 +27,5 @@ $oliforge_faq_ids = get_posts(
 foreach ( $oliforge_faq_ids as $oliforge_faq_id ) {
 	wp_delete_post( $oliforge_faq_id, true );
 }
+
+delete_option( 'oliforge_faq_appearance' );

@@ -25,4 +25,21 @@ jQuery( function ( $ ) {
 	} );
 
 	$rows.sortable( { handle: '.oliforge-faq-handle', axis: 'y', update: reindex } );
+
+	// Send all questions as one field: PHP drops fields above max_input_vars (1000 by default),
+	// which silently cut long FAQs. "formdata" changes only what is sent, not the page.
+	$box.closest( 'form' ).on( 'formdata', function ( event ) {
+		var data = event.originalEvent.formData;
+		var items = $rows.children().map( function () {
+			// Line breaks as a normal form submission sends them.
+			var answer = $( this ).find( 'textarea' ).val().replace( /\r?\n/g, '\r\n' );
+			return { q: $( this ).find( 'input[type="text"]' ).val(), a: answer };
+		} ).get();
+		Array.from( data.keys() ).forEach( function ( key ) {
+			if ( key.indexOf( 'oliforge_faq_items[' ) === 0 ) {
+				data.delete( key );
+			}
+		} );
+		data.set( 'oliforge_faq_items_json', JSON.stringify( items ) );
+	} );
 } );

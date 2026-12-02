@@ -511,3 +511,121 @@ body.post-type-oliforge_faq .oliforge-faq-secondary:focus {
         width:100%
     }
 }
+
+/* Appearance */
+.oliforge-faq-appearance__banner {
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    margin:0 0 18px;
+    padding:14px 18px;
+    background:var(--oli-primary-tint);
+    border:1px solid var(--oli-primary-tint-border);
+    border-radius:var(--oli-radius-lg);
+    color:var(--oli-ink)
+}
+
+.oliforge-faq-appearance__banner .dashicons {
+    flex:none;
+    color:var(--oli-primary-active)
+}
+
+.oliforge-faq-appearance__banner p {
+    margin:0
+}
+
+.oliforge-faq-appearance__grid {
+    display:grid;
+    grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);
+    gap:18px;
+    align-items:start
+}
+
+.oliforge-faq-appearance h2 {
+    margin:0 0 12px;
+    color:var(--oli-ink)
+}
+
+.oliforge-faq-looks + h2 {
+    margin-top:20px
+}
+
+.oliforge-faq-looks label {
+    display:flex;
+    align-items:baseline;
+    gap:6px;
+    margin-bottom:10px
+}
+
+.oliforge-faq-appearance form h2 + .oliforge-lede {
+    margin-bottom:0
+}
+
+.oliforge-faq-appearance .form-table th {
+    width:190px
+}
+
+.oliforge-faq-appearance p.submit {
+    margin-bottom:0;
+    padding-bottom:0
+}
+
+.oliforge-faq-preview-head {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:12px
+}
+
+.oliforge-faq-preview-head h2 {
+    margin:0
+}
+
+body.post-type-oliforge_faq .oliforge-faq-scheme {
+    background:#fff;
+    border-color:var(--oli-primary);
+    color:var(--oli-primary);
+    border-radius:var(--oli-radius-sm)
+}
+
+body.post-type-oliforge_faq .oliforge-faq-scheme[aria-pressed="true"] {
+    background:var(--oli-primary);
+    color:#fff
+}
+
+.oliforge-faq-stage {
+    background:#fff;
+    color:#1d2327;
+    border:1px dashed var(--oli-border);
+    border-radius:var(--oli-radius);
+    padding:2px 18px;
+    margin-bottom:10px;
+    font-size:15px
+}
+
+.oliforge-faq-stage[data-scheme="dark"] {
+    background:#14161c;
+    color:#e8e9ee
+}
+
+.oliforge-faq-stage .oliforge-faq__answer p {
+    font-size:inherit
+}
+
+.oliforge-faq-code {
+    background:#FAFAFB;
+    border:1px solid var(--oli-border);
+    border-radius:var(--oli-radius-sm);
+    padding:10px 12px;
+    overflow:auto;
+    margin:0
+}
+
+@media (max-width: 1100px) {
+    .oliforge-faq-appearance__grid {
+        grid-template-columns:minmax(0, 1fr)
+    }
+}
+

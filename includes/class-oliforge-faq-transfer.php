@@ -18,6 +18,11 @@ class OliForge_FAQ_Transfer {
 	const FORMAT         = 'oliforge-faq';
 	const FORMAT_VERSION = 1;
 	const MAX_BYTES      = 1048576;
+	const MAX_SETS       = 200;
+	const MAX_ITEMS      = 1000;
+	const MAX_TITLE      = 200;
+	const MAX_QUESTION   = 500;
+	const MAX_ANSWER     = 20000;
 	const STATUSES       = array( 'publish', 'future', 'draft', 'pending', 'private' );
 
 	public function __construct() {
@@ -148,6 +153,7 @@ class OliForge_FAQ_Transfer {
 			array(
 				'format'  => self::FORMAT,
 				'version' => self::FORMAT_VERSION,
+				'plugin'  => OLIFORGE_FAQ_VERSION,
 				'sets'    => $sets,
 			),
 			JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
@@ -158,41 +164,86 @@ class OliForge_FAQ_Transfer {
 	/* ---------- Import: reading the file ---------- */
 
 	/**
-	 * @param string $json File contents.
+	 * Reads and validates an export file. Anything that does not match the expected structure
+	 * is left out and reported in $notes; a file that is not an OliForge FAQ export at all is rejected.
+	 *
+	 * @param string   $json  File contents.
+	 * @param string[] $notes Receives one line for every set or question that was left out.
 	 * @return array|WP_Error Sanitized sets.
 	 */
-	public static function parse( $json ) {
+	public static function parse( $json, &$notes = array() ) {
+		$notes = array();
+		$json  = (string) $json;
 		// Some editors add a UTF-8 byte order mark.
-		$data = json_decode( preg_replace( '/^\xEF\xBB\xBF/', '', $json ), true, 16 );
+		$json = preg_replace( '/^\xEF\xBB\xBF/', '', $json );
+		if ( '' === trim( $json ) ) {
+			return new WP_Error( 'oliforge_faq_empty_file', __( 'The file is empty.', 'oliforge-faq' ) );
+		}
+		if ( ! preg_match( '//u', $json ) ) {
+			return new WP_Error( 'oliforge_faq_encoding', __( 'The file is not valid UTF-8 text. Export it again and do not open it in a program that changes the encoding.', 'oliforge-faq' ) );
+		}
+		$data = json_decode( $json, true, 16 );
+		if ( JSON_ERROR_NONE !== json_last_error() ) {
+			/* translators: %s: technical JSON error message. */
+			return new WP_Error( 'oliforge_faq_json', sprintf( __( 'The file is not valid JSON (%s). It may be damaged or edited by hand.', 'oliforge-faq' ), json_last_error_msg() ) );
+		}
+		// The tag "format" identifies the file as made by this plugin; "version" is the structure of the file.
 		if ( ! is_array( $data ) || ! isset( $data['format'], $data['version'], $data['sets'] ) || self::FORMAT !== $data['format'] || ! is_array( $data['sets'] ) ) {
 			return new WP_Error( 'oliforge_faq_format', __( 'This is not an OliForge FAQ export file.', 'oliforge-faq' ) );
 		}
-		if ( self::FORMAT_VERSION !== (int) $data['version'] ) {
+		if ( ! is_int( $data['version'] ) || self::FORMAT_VERSION !== $data['version'] ) {
 			return new WP_Error( 'oliforge_faq_version', __( 'This file was made by a different version of the plugin. Update OliForge FAQ on both sites.', 'oliforge-faq' ) );
+		}
+		if ( count( $data['sets'] ) > self::MAX_SETS ) {
+			/* translators: %d: maximum number of FAQs in one file. */
+			return new WP_Error( 'oliforge_faq_too_many', sprintf( __( 'The file has more than %d FAQs. Export fewer FAQs at a time.', 'oliforge-faq' ), self::MAX_SETS ) );
 		}
 
 		$sets = array();
-		foreach ( $data['sets'] as $set ) {
+		foreach ( array_values( $data['sets'] ) as $n => $set ) {
+			$label = '#' . ( $n + 1 );
 			if ( ! is_array( $set ) || ! isset( $set['title'], $set['items'] ) || ! is_string( $set['title'] ) || ! is_array( $set['items'] ) ) {
+				/* translators: %s: position of the FAQ in the file. */
+				$notes[] = sprintf( __( 'FAQ %s was skipped: it has no title or no list of questions.', 'oliforge-faq' ), $label );
 				continue;
 			}
 			$title = sanitize_text_field( $set['title'] );
-			$items = array();
+			if ( '' === $title || self::strlen( $title ) > self::MAX_TITLE ) {
+				/* translators: %s: position of the FAQ in the file. */
+				$notes[] = sprintf( __( 'FAQ %s was skipped: the title is empty or longer than 200 characters.', 'oliforge-faq' ), $label );
+				continue;
+			}
+			if ( count( $set['items'] ) > self::MAX_ITEMS ) {
+				/* translators: 1: FAQ title, 2: maximum number of questions. */
+				$notes[] = sprintf( __( '"%1$s" was skipped: it has more than %2$d questions.', 'oliforge-faq' ), $title, self::MAX_ITEMS );
+				continue;
+			}
+			$items   = array();
+			$dropped = 0;
 			foreach ( $set['items'] as $item ) {
-				if ( ! is_array( $item ) || ! isset( $item['q'] ) || ! is_string( $item['q'] ) ) {
+				if ( ! is_array( $item ) || ! isset( $item['q'] ) || ! is_string( $item['q'] ) || ( isset( $item['a'] ) && ! is_string( $item['a'] ) ) ) {
+					++$dropped;
 					continue;
 				}
 				$q = sanitize_text_field( $item['q'] );
-				if ( '' === $q ) {
+				$a = isset( $item['a'] ) ? $item['a'] : '';
+				if ( '' === $q || self::strlen( $q ) > self::MAX_QUESTION || self::strlen( $a ) > self::MAX_ANSWER ) {
+					++$dropped;
 					continue;
 				}
 				$items[] = array(
 					'q' => $q,
-					'a' => isset( $item['a'] ) && is_string( $item['a'] ) ? wp_kses_post( $item['a'] ) : '',
+					'a' => wp_kses_post( $a ),
 				);
 			}
+			if ( $dropped ) {
+				/* translators: 1: FAQ title, 2: number of questions. */
+				$notes[] = sprintf( _n( '"%1$s": %2$d question was left out (empty, too long or in the wrong format).', '"%1$s": %2$d questions were left out (empty, too long or in the wrong format).', $dropped, 'oliforge-faq' ), $title, $dropped );
+			}
 			// A set without questions would empty the target set, so it is not imported.
-			if ( '' === $title || ! $items ) {
+			if ( ! $items ) {
+				/* translators: %s: FAQ title. */
+				$notes[] = sprintf( __( '"%s" was skipped: it has no valid questions.', 'oliforge-faq' ), $title );
 				continue;
 			}
 			$status = isset( $set['status'] ) && in_array( $set['status'], array( 'publish', 'draft', 'pending', 'private' ), true ) ? $set['status'] : 'draft';
@@ -207,6 +258,10 @@ class OliForge_FAQ_Transfer {
 			return new WP_Error( 'oliforge_faq_empty', __( 'The file contains no FAQ with a title and questions.', 'oliforge-faq' ) );
 		}
 		return $sets;
+	}
+
+	private static function strlen( $text ) {
+		return function_exists( 'mb_strlen' ) ? mb_strlen( $text, 'UTF-8' ) : strlen( $text );
 	}
 
 	private static function normalize_title( $title ) {
@@ -292,8 +347,14 @@ class OliForge_FAQ_Transfer {
 			self::fail( __( 'The file is larger than 1 MB.', 'oliforge-faq' ) );
 		}
 
+		$name = isset( $file['name'] ) ? sanitize_file_name( wp_unslash( $file['name'] ) ) : '';
+		if ( 'json' !== strtolower( pathinfo( $name, PATHINFO_EXTENSION ) ) ) {
+			self::fail( __( 'Choose the .json file that was made by FAQ > Export.', 'oliforge-faq' ) );
+		}
+
+		$notes = array();
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local uploaded temporary file.
-		$sets = self::parse( (string) file_get_contents( $file['tmp_name'] ) );
+		$sets = self::parse( (string) file_get_contents( $file['tmp_name'] ), $notes );
 		if ( is_wp_error( $sets ) ) {
 			self::fail( $sets->get_error_message() );
 		}
@@ -304,6 +365,7 @@ class OliForge_FAQ_Transfer {
 			array(
 				'token' => $token,
 				'sets'  => $sets,
+				'notes' => $notes,
 			),
 			HOUR_IN_SECONDS
 		);
@@ -418,6 +480,7 @@ class OliForge_FAQ_Transfer {
 		$notice     = get_transient( $notice_key );
 		$pending    = get_transient( 'oliforge_faq_import_' . get_current_user_id() );
 		// Read-only: the token only selects which pending upload to show.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only; nothing is written, and the import itself is protected by a nonce and the token.
 		$token = isset( $_GET['preview'] ) ? sanitize_text_field( wp_unslash( $_GET['preview'] ) ) : '';
 
 		echo '<div class="wrap oliforge-faq-transfer"><hr class="wp-header-end">';
@@ -498,6 +561,16 @@ class OliForge_FAQ_Transfer {
 		<div class="oliforge-card">
 			<h2><?php esc_html_e( 'Import preview', 'oliforge-faq' ); ?></h2>
 			<p class="oliforge-lede"><?php esc_html_e( 'Updating replaces all questions of the selected FAQ. Its ID, title, status and shortcode stay the same.', 'oliforge-faq' ); ?></p>
+			<?php if ( ! empty( $pending['notes'] ) ) : ?>
+				<div class="notice notice-warning inline">
+					<p><strong><?php esc_html_e( 'Some of the file was not read and will not be imported:', 'oliforge-faq' ); ?></strong></p>
+					<ul>
+						<?php foreach ( array_slice( $pending['notes'], 0, 20 ) as $note ) : ?>
+							<li><?php echo esc_html( $note ); ?></li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
+			<?php endif; ?>
 			<?php if ( $matched ) : ?>
 				<p><a href="<?php echo esc_url( self::export_url( $matched ) ); ?>"><?php esc_html_e( 'Download a copy of the current versions first', 'oliforge-faq' ); ?></a></p>
 			<?php endif; ?>
